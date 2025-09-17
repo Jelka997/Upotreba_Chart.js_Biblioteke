@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <div>
+        <h2>Investment Distribution</h2>
+        <canvas id="myChart"></canvas>
+    </div>
+    <div>
+        <h2>Sector Allocation</h2>
+        <canvas id="myPie"></canvas>
+    </div>
+    <div>
+        <h2>Portfolio Growth($)</h2>
+        <canvas id="myLine"></canvas>
+    </div>
+    <div>
+        <h2>Monthly Expenses($)</h2>
+        <canvas id="myBar"></canvas>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        const ctx = document.getElementById('myChart');
+
+        new Chart(ctx, {
+            type: 'polarArea',
+            data: {
+                labels: ['Stocks', 'Bonds', 'ETFs', 'Crypto'],
+                datasets: [{
+                    label: 'Investment Distribution',
+                    data: [5000, 2000, 3000, 1000],
+                    backgroundColor: [
+                        'rgb(74, 144, 226)',
+                        'rgb(123, 141, 147)',
+                        'rgb(196, 196, 196)',
+                        'rgb(139, 111, 71)'
+                    ]
+                }]
+            },
+            options: {
+            }
+        }
+        );
+    </script>
+    <script>
+        const ctx1 = document.getElementById('myPie');
+
+        new Chart(ctx1, {
+            type: 'pie',
+            data: {
+                labels: ['Tech', 'Healthcare', 'Energy', 'Finance'],
+                datasets: [{
+                    label: 'Sector Allocation',
+                    data: [40, 25, 15, 20],
+                    backgroundColor: [
+                        'rgb(162, 185, 188)',
+                        'rgb(178, 173, 127)',
+                        'rgb(135, 143, 153)',
+                        'rgb(107, 66, 38)'
+                    ],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+            }
+        }
+        );
+    </script>
+    <script>
+        const ctx2 = document.getElementById('myLine');
+        new Chart(ctx2, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Portfolio Growth($)',
+                    data: [10000, 12000, 14000, 13000, 15000, 17000],
+                    fill: true,
+                    borderColor: 'rgb(94, 97, 121)',
+                    pointBackgroundColor: [
+                        'rgb(94, 97, 121)',
+                        'rgb(94, 97, 121)',
+                        'rgb(94, 97, 121)',
+                        'rgb(94, 97, 121)',
+                        'rgb(94, 97, 121)',
+                        'rgb(94, 97, 121)'
+                    ]
+                }]
+            },
+            options: {
+            }
+        }
+        );
+    </script>
+
+    <script>
+        const ctx3 = document.getElementById('myBar');
+
+        new Chart(ctx3, {
+            type: 'bar',
+            data: {
+                labels: ['January', 'February', 'March', 'April', 'May', 'June'],
+                datasets: [{
+                    label: 'Monthly Expenses($)',
+                    data: [500, 600, 700, 800, 900, 1000],
+                    backgroundColor: [
+                        'rgb(255, 111, 97)',
+                        'rgb(255, 111, 97)',
+                        'rgb(255, 111, 97)',
+                        'rgb(255, 111, 97)',
+                        'rgb(255, 111, 97)',
+                        'rgb(255, 111, 97)',
+                    ]
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Expenses($)',
+                            color: 'grey',
+                            font: {
+                                size: 14,  
+                            }
+                        }
+                    },
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Months',
+                            color: 'grey',
+                            font: {
+                                size: 14,
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>
